@@ -1,0 +1,13 @@
+
+# Visual Studio temporary files
+.vs/
+*.suo
+*.user
+
+# Build files
+bin/
+obj/
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
