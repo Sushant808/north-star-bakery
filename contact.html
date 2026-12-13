@@ -8,10 +8,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <a href="#main-content">Skip to main content</a>
 
     <header>
-        <img src="images/bakery-logo_c.png" alt="North Star Bakery logo" width="120">
+        <img src="images/bakery-logo_c.png"
+             alt="North Star Bakery logo" width="120">
+
         <h1>North Star Bakery</h1>
 
         <nav aria-label="Primary">
@@ -56,7 +59,8 @@
 
             <p id="form-note">This is a demonstration form for a student website. Please use sample details only. Requests are not sent to a real bakery.</p>
 
-            <form action="#" method="post" aria-describedby="form-note">
+            <form id="request-form" action="#" method="post"
+                  aria-describedby="form-note">
 
                 <fieldset>
                     <legend>Your Contact Information</legend>
@@ -129,6 +133,8 @@
 
                 <button type="submit">Submit Request</button>
 
+                <p id="form-status" role="status"></p>
+
             </form>
         </section>
 
@@ -145,6 +151,16 @@
     <footer>
         <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
     </footer>
+
+    <script>
+        // Prevent the demo form from sending information to a server.
+        document.getElementById("request-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("form-status").textContent =
+                "Thank you! Your demo request passed validation. No information was sent or saved.";
+        });
+    </script>
 
 </body>
 </html>
