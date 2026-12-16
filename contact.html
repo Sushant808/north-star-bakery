@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact | North Star Bakery</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -43,11 +44,9 @@
                  width="400">
 
             <h3>Location</h3>
-
             <p>Sample location: Main Street, near the town center.</p>
 
             <h3>Opening Hours</h3>
-
             <p>Monday - Saturday: 7 AM - 6 PM</p>
             <p>Sunday: 8 AM - 2 PM</p>
         </section>
@@ -57,7 +56,11 @@
 
             <p>Fill out the form below with your request. Fields marked with an asterisk (*) are required.</p>
 
-            <p id="form-note">This is a demonstration form for a student website. Please use sample details only. Requests are not sent to a real bakery.</p>
+            <p id="form-note">
+                This is a demonstration form for a student website.
+                Please use sample details only. Requests are not sent to a real bakery.
+                Only your request type preference is remembered by this form.
+            </p>
 
             <form id="request-form" action="#" method="post"
                   aria-describedby="form-note">
@@ -72,7 +75,11 @@
                                id="name"
                                name="name"
                                autocomplete="name"
+                               aria-describedby="name-error"
                                required>
+
+                        <span id="name-error" class="field-error"
+                              aria-live="polite"></span>
                     </p>
 
                     <p>
@@ -82,7 +89,11 @@
                                id="email"
                                name="email"
                                autocomplete="email"
+                               aria-describedby="email-error"
                                required>
+
+                        <span id="email-error" class="field-error"
+                              aria-live="polite"></span>
                     </p>
 
                 </fieldset>
@@ -95,6 +106,7 @@
 
                         <select id="request-type"
                                 name="request-type"
+                                aria-describedby="request-type-error preference-status"
                                 required>
 
                             <option value="">Select a request type</option>
@@ -102,6 +114,14 @@
                             <option value="general">General Question</option>
 
                         </select>
+
+                        <span id="request-type-error"
+                              class="field-error"
+                              aria-live="polite"></span>
+
+                        <span id="preference-status"
+                              class="preference-status"
+                              role="status"></span>
                     </p>
 
                     <p>
@@ -118,7 +138,13 @@
                         <textarea id="item-details"
                                   name="item-details"
                                   rows="5"
+                                  minlength="10"
+                                  aria-describedby="item-details-error"
                                   required></textarea>
+
+                        <span id="item-details-error"
+                              class="field-error"
+                              aria-live="polite"></span>
                     </p>
 
                     <p>
@@ -151,16 +177,6 @@
     <footer>
         <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
     </footer>
-
-    <script>
-        // Prevent the demo form from sending information to a server.
-        document.getElementById("request-form").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            document.getElementById("form-status").textContent =
-                "Thank you! Your demo request passed validation. No information was sent or saved.";
-        });
-    </script>
 
 </body>
 </html>
